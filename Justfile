@@ -69,6 +69,9 @@ mandate-update-policy:
 mandate-reject-demo:
     @just -f off-chain/Justfile mandate-reject-demo
 
+mandate-gen-agent-key:
+    @just -f off-chain/Justfile mandate-gen-agent-key
+
 # --- Aggregate tasks ---
 build: build-on-chain build-off-chain
     @echo '{{BOLD + GREEN}}✓ Build complete{{NORMAL}}'
