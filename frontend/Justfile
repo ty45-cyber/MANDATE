@@ -1,0 +1,17 @@
+# Frontend component (Vite + React) — Mandate dashboard
+# Part of mandate-protocol
+
+_install:
+    @if [ ! -d node_modules ] || [ package.json -nt node_modules ]; then npm install --no-fund --no-audit --loglevel=error; fi
+
+# Start the dashboard (Vite dev server on :5173). Runs against Preprod via
+# the backend API (`just backend`); set VITE_API_URL to point elsewhere.
+dev: _install
+    @npm run dev
+
+# Production build of the dashboard.
+build: _install
+    @npm run build
+
+clean:
+    @rm -rf node_modules dist

@@ -9,3 +9,9 @@
 // bundle.
 export * from "./contract.js";
 export * from "./settings.js";
+// Mandate (bounded agent spending) — browser-safe pure policy layer only.
+// The chain service/server/CLI stay in ./mandate/service.js etc. (Node-only)
+// and are imported by path from the backend entry points.
+export * from "./mandate/policy.js";
+export { WalletSpendQueue } from "./mandate/queue.js";
+export { IntentStore, type IntentStatus, type PaymentIntentRecord } from "./mandate/store.js";

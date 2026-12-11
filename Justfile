@@ -33,6 +33,39 @@ test-integration:
     @echo '{{BOLD + CYAN}}▶ devnet · integration test · Yaci DevKit{{NORMAL}}'
     @just -f devnet/Justfile test
 
+# --- Mandate (bounded agent wallet) ---
+# Backend API (agent-signed payment intents) and dashboard.
+backend:
+    @just -f off-chain/Justfile mandate-server
+
+frontend:
+    @just -f frontend/Justfile dev
+
+# Owner administration + agent demo (see README "CLI demo").
+mandate-init:
+    @just -f off-chain/Justfile mandate-init
+
+mandate-status:
+    @just -f off-chain/Justfile mandate-status
+
+mandate-spend recipient amount key="":
+    @just -f off-chain/Justfile mandate-spend {{recipient}} {{amount}} {{key}}
+
+mandate-fund ada:
+    @just -f off-chain/Justfile mandate-fund {{ada}}
+
+mandate-revoke:
+    @just -f off-chain/Justfile mandate-revoke
+
+mandate-close:
+    @just -f off-chain/Justfile mandate-close
+
+mandate-update-policy:
+    @just -f off-chain/Justfile mandate-update-policy
+
+mandate-reject-demo:
+    @just -f off-chain/Justfile mandate-reject-demo
+
 # --- Aggregate tasks ---
 build: build-on-chain build-off-chain
     @echo '{{BOLD + GREEN}}✓ Build complete{{NORMAL}}'

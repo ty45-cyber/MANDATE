@@ -56,5 +56,50 @@ create token lovelace: _install
 redeem txhash: _install
     npx tsx src/cli.ts redeem {{txhash}}
 
+# --- Mandate: bounded spending authority for AI agents ---
+# Owner wallet = MNEMONIC, isolated agent wallet = AGENT_MNEMONIC.
+# Policy comes from env (see .env.example). State persists to mandate.json.
+
+# Start the Mandate API (agent-signed intents) on MANDATE_PORT (default 3001).
+mandate-server: _install
+    npx tsx src/mandate/server.ts
+
+# Print a throwaway agent mnemonic for devnet/test wallets (never mainnet).
+mandate-gen-agent-key: _install
+    npx tsx src/mandate/cli.ts gen-agent-key
+
+# Launch Settings (agent = sole 1-of-1 member) + mint the Smart Wallet with
+# delegated spenders + fund it. Owner-signed. Saves mandate.json.
+mandate-init: _install
+    npx tsx src/mandate/cli.ts init
+
+# Print chain-derived mandate state (balance, period budget, authority).
+mandate-status: _install
+    npx tsx src/mandate/cli.ts status
+
+# Agent-signed payment: just mandate-spend <recipient> <ada> [idempotencyKey]
+mandate-spend recipient amount key="": _install
+    npx tsx src/mandate/cli.ts spend {{recipient}} {{amount}} {{key}}
+
+# Owner deposit: just mandate-fund <ada>
+mandate-fund ada: _install
+    npx tsx src/mandate/cli.ts fund {{ada}}
+
+# Owner revokes the agent member via Settings propose+apply.
+mandate-revoke: _install
+    npx tsx src/mandate/cli.ts revoke
+
+# Owner emergency close (burns the wallet NFT, releases funds).
+mandate-close: _install
+    npx tsx src/mandate/cli.ts close
+
+# Owner policy update (swaps spender script instances in one transaction).
+mandate-update-policy: _install
+    npx tsx src/mandate/cli.ts update-policy
+
+# Demonstrate recorded preflight rejections (AT-02/03/05 shapes).
+mandate-reject-demo: _install
+    npx tsx src/mandate/cli.ts reject-demo
+
 clean:
     @rm -rf node_modules dist
