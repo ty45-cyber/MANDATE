@@ -7,6 +7,8 @@
 # such a mode. Run one directly, e.g. `just -f <dir>/Justfile dev`; list a
 # component's targets with `just -f <dir>/Justfile --list`. See README.md.
 
+set windows-shell := ["C:\\Program Files\\Git\\bin\\sh.exe", "-cu"]
+
 default:
     @just --list
 

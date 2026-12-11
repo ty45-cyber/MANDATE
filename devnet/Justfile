@@ -16,6 +16,8 @@
 #               (INDEXER_URL / INDEXER_PORT / YACI_ADMIN_URL). Off-chain
 #               components read those and connect automatically.
 
+set windows-shell := ["C:\\Program Files\\Git\\bin\\sh.exe", "-cu"]
+
 build:
     @echo "Nothing to build — Yaci DevKit is a runtime devnet."
     @echo "Run 'just test' for an integration test or 'just dev' for a persistent devnet."

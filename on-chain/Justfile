@@ -8,6 +8,8 @@
 #   just -f off-chain/Justfile pause
 #   just -f off-chain/Justfile unpause
 
+set windows-shell := ["C:\\Program Files\\Git\\bin\\sh.exe", "-cu"]
+
 build:
     @aiken build
     @cp -f plutus.json ../blueprint/plutus.json

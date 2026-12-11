@@ -11,6 +11,8 @@
 # spent ("Unknown transaction input"). Re-run the devnet integration test
 # before bumping either package.
 
+set windows-shell := ["C:\\Program Files\\Git\\bin\\sh.exe", "-cu"]
+
 # Install dependencies only when needed — node_modules is missing, or
 # package.json changed since the last install. Keeps repeat runs fast and quiet
 # (no npm output at all when deps are already up to date).
