@@ -1,6 +1,7 @@
 // Mandate CLI — owner administration + agent payment demo.
 //
 //   gen-agent-key                       print a throwaway agent mnemonic (devnet)
+//   addresses                           print owner/agent addresses (public, for funding)
 //   init                                launch Settings + mint wallet + fund
 //   status                              print chain-derived mandate state
 //   spend <recipient> <ada> [key]       agent-signed payment intent
@@ -16,7 +17,7 @@
 
 import { randomUUID } from "node:crypto";
 
-import { MeshWallet } from "@meshsdk/core";
+import { MeshWallet, deserializeAddress } from "@meshsdk/core";
 
 import {
   createMandateServiceFromEnv,
@@ -212,6 +213,25 @@ async function main(): Promise<void> {
     case "status":
       await cmdStatus(service);
       break;
+    case "addresses": {
+      const ownerAddress = await ctx.ownerWallet.getChangeAddress();
+      const agentAddress = await ctx.agentWallet.getChangeAddress();
+      const hashOf = (a: string) => deserializeAddress(a).pubKeyHash;
+      console.log(
+        JSON.stringify(
+          {
+            ownerAddress,
+            ownerKeyHash: hashOf(ownerAddress),
+            agentAddress,
+            agentKeyHash: hashOf(agentAddress),
+            note: "Public addresses — safe to share. Fund these on Preprod, then run mandate-init.",
+          },
+          null,
+          2,
+        ),
+      );
+      break;
+    }
     case "init":
       await cmdInit(service, ctx.provider, ctx.ownerWallet, ctx.agentWallet, envResult.env.providerKind);
       break;
@@ -266,7 +286,7 @@ async function main(): Promise<void> {
       break;
     default:
       throw new Error(
-        `Unknown command "${command}". Use: status | init | spend | fund | revoke | close | update-policy | reject-demo | gen-agent-key`,
+        `Unknown command "${command}". Use: status | addresses | init | spend | fund | revoke | close | update-policy | reject-demo | gen-agent-key`,
       );
   }
 }

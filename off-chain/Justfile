@@ -68,6 +68,10 @@ mandate-server: _install
 mandate-gen-agent-key: _install
     npx tsx src/mandate/cli.ts gen-agent-key
 
+# Print owner/agent addresses (public) to fund before init.
+mandate-addresses: _install
+    npx tsx src/mandate/cli.ts addresses
+
 # Launch Settings (agent = sole 1-of-1 member) + mint the Smart Wallet with
 # delegated spenders + fund it. Owner-signed. Saves mandate.json.
 mandate-init: _install

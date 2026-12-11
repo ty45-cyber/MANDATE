@@ -48,6 +48,9 @@ mandate-init:
 mandate-status:
     @just -f off-chain/Justfile mandate-status
 
+mandate-addresses:
+    @just -f off-chain/Justfile mandate-addresses
+
 mandate-spend recipient amount key="":
     @just -f off-chain/Justfile mandate-spend {{recipient}} {{amount}} {{key}}
 

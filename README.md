@@ -18,7 +18,7 @@ Owner (CIP-30 / CLI) ──admin──▶ Settings + Smart Wallet ◀──spend
 
 ## Team
 
-- Solo builder — **[TODO: add name + email from the kickoff form before submitting]**
+- Solo builder — GitHub [@ty45-cyber](https://github.com/ty45-cyber) · **[TODO: add name + email exactly as registered in the kickoff form before submitting]**
 
 ## Architecture & security boundaries
 
